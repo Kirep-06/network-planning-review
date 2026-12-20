@@ -1,0 +1,9 @@
+*.xlsx
+*.xls
+~$*
+*.html
+*_files/
+.env*
+Thumbs.db
+desktop.ini
+/agent.md

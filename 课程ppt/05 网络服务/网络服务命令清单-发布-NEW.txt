@@ -1,0 +1,24 @@
+（一）FTP
+查看FTP服务器状态：display ftp-server
+
+
+（二）DHCP
+显示地址池：display ip pool
+
+display ip pool interface 接口地址池名字
+display ip pool interface 接口地址池名字 used （已分配的IP地址）
+
+取消接口地址池：undo dhcp select interface
+
+
+display ip pool name 全局地址池名字
+
+
+
+
+
+
+
+
+
+

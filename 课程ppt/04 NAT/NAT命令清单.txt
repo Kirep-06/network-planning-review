@@ -1,0 +1,32 @@
+1. 静态NAT配置
+interface GigabitEthernet0/0/1 进入与公网连接的路由器接口
+nat static global 122.1.2.1（说明：公网地址） inside 192.168.1.1（说明：私网地址）
+
+
+
+2. 检查命令
+display nat static [interface g 0/0/1]  检查静态NAT配置
+
+display nat static interface enable  检查使能了静态NAT的接口
+
+display nat session all  显示NAT会话
+
+
+display nat address-group [n] [verbose]  显示公网地址池
+
+display nat outbound   显示绑定的ACL和地址池
+
+display nat server [interface g 0/0/1]    显示NAT Server的配置
+
+display acl all  显示所有的ACL
+
+
+长PING：ping 192.168.1.10 -t
+
+
+
+
+
+	
+
+

@@ -1,0 +1,109 @@
+1、显示用户界面
+display user-interface
+
+2、进入Console口用户界面
+user-interface console 0
+
+3、进入远程登录用户界面
+user-interface vty 0 4
+
+4、设置设备最多通过VTY方式访问的用户数，默认是5，最大15 
+user-interface maximum-vty n
+
+5、在用户界面视图下配置用户认证方式为password并设置密码
+set authentication password cipher 密码
+
+6、在用户界面视图下配置用户权限级别
+user privilege level n
+
+备注：
+用户所能访问命令的级别由用户的级别决定。
+如果对用户采用Password验证，登录到设备的用户所能访问的命令级别由登录时的用户界面级别决定。
+如果对用户采用AAA验证，登录到设备的用户所能访问的命令级别由AAA配置信息中本地用户的级别决定（若没有设置本地用户的级别，则由登录时的用户界面级别决定）。
+
+7、在用户界面视图下设置用户验证类型
+authentication-mode {password | aaa}
+
+8、显示TELNET服务器状态
+什么是TELNET？
+display telnet server status
+
+9、显示当前登录用户
+display users
+
+10、显示本地用户账号
+display local-user 
+display local-user username 用户名
+
+11、AAA配置
+（1）进入AAA配置视图
+系统视图下：aaa
+
+（2）创建本地用户
+local-user username@domain password cipher 密码
+如果省略@domain，则该用户属于default或default_admin域（通过HTTP、SSH、Telnet、Terminal或FTP方式进行设备登录的用户所属的域）
+
+（3）设置本地用户服务类型
+local-user username service-type ?
+服务类型包括：
+8021x     802.1x user
+  bind      Bind authentication user
+  ftp       FTP user
+  http      Http user
+  ppp       PPP user
+  ssh       SSH user
+  sslvpn    Sslvpn user
+  telnet    Telnet  user
+  terminal  Terminal user（console口登录）
+  web       Web authentication user
+  x25-pad   X25-pad user
+
+
+（4）设置本地用户权限级别
+local-user username privilege level n
+
+（5）AAA视图下创建认证方案并进入相应的认证方案视图
+authentication-scheme authentication-scheme-name 
+
+（6）在认证方案视图下配置认证方式，local指定认证方式为本地认证。缺省情况下，认证方式为本地认证。
+
+authentication-mode { hwtacacs | local | radius }
+
+（7）AAA视图下创建授权方案并进入相应的授权方案视图
+authorization-scheme authorization-scheme-name
+
+（8）在授权方案视图下配置授权方式，local指定授权方式为本地授权。缺省情况下，授权方式为本地授权。
+authorization-mode { hwtacacs | local | if-authenticated }
+
+
+（9）在AAA视图下创建域
+domain domain-name
+
+
+（10）在相应的domain视图下绑定认证方案
+authentication-scheme authentication-scheme-name 
+
+（11）在相应的domain视图下绑定授权方案
+authorization-scheme authorization-scheme-name
+
+
+（12） 显示所有的域
+
+display domain
+
+（13） 显示指定的域
+display domain name 域名
+
+（14）显示所有的或指定认证方案
+display authentication-scheme [认证方案名称]
+
+（15）显示所有的或指定授权方案
+display authorization-scheme [授权方案名称]
+
+（16）显示用户登录失败之后的记录信息
+display aaa online-fail-record all
+
+（17）显示用户正常登录并且下线之后的记录信息
+display aaa offline-record all
+
+
